@@ -1,0 +1,9 @@
+# OsmType  Tag          DataType     Flags
+node,way   highway      text         linear
+node,way   building     text         polygon
+node,way   amenity      text         polygon
+node,way   natural      text         polygon
+node,way   waterway     text         linear
+node,way   leisure      text         polygon
+node,way   landuse      text         polygon
+node,way   name         text         linear

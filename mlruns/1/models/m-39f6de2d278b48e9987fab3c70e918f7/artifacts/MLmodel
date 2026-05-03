@@ -1,0 +1,22 @@
+artifact_path: file:C:/Users/JYOTSNA/Desktop/mini/mlruns/1/models/m-39f6de2d278b48e9987fab3c70e918f7/artifacts
+flavors:
+  python_function:
+    data: model.ubj
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.xgboost
+    python_version: 3.13.7
+  xgboost:
+    code: null
+    data: model.ubj
+    model_class: xgboost.sklearn.XGBClassifier
+    model_format: ubj
+    xgb_version: 3.2.0
+mlflow_version: 3.11.1
+model_id: m-39f6de2d278b48e9987fab3c70e918f7
+model_size_bytes: 772511
+model_uuid: m-39f6de2d278b48e9987fab3c70e918f7
+prompts: null
+run_id: e05cb26561714487973485e516b5330e
+utc_time_created: '2026-05-03 07:31:05.631839'

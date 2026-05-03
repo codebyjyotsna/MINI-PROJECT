@@ -1,0 +1,70 @@
+[server]
+cors_allowed_origins = ["http://localhost:3000"]
+
+[keep_alive]
+keep_alive = 75
+
+[postgres]
+connection_string = "$DATABASE_URL"
+pool_size = 10
+
+[postgres.tables.roads]
+schema = "public"
+table = "planet_osm_line"
+srid = 4326
+geometry_column = "way"
+id_column = "osm_id"
+properties = ["highway", "name", "ref"]
+minzoom = 10
+maxzoom = 20
+
+[postgres.tables.buildings]
+schema = "public"
+table = "planet_osm_polygon"
+srid = 4326
+geometry_column = "way"
+id_column = "osm_id"
+properties = ["building", "building:levels", "name"]
+minzoom = 14
+maxzoom = 20
+
+[postgres.tables.wards]
+schema = "public"
+table = "wards"
+srid = 4326
+geometry_column = "geometry"
+id_column = "id"
+properties = ["ward_no", "name", "population"]
+minzoom = 10
+maxzoom = 20
+
+[postgres.tables.city_boundaries]
+schema = "public"
+table = "cities"
+srid = 4326
+geometry_column = "geometry"
+id_column = "id"
+properties = ["name", "slug", "tier", "population"]
+minzoom = 5
+maxzoom = 15
+
+[postgres.tables.pois]
+schema = "public"
+table = "city_pois"
+srid = 4326
+geometry_column = "geometry"
+id_column = "id"
+properties = ["category", "name"]
+minzoom = 14
+maxzoom = 20
+
+[postgres.tables.sensors]
+schema = "public"
+table = "sensors"
+srid = 4326
+# Ensure your sensors table has a ST_Point geometry column created from lat/lng
+geometry_column = "geometry"
+id_column = "id"
+properties = ["type", "status"]
+minzoom = 10
+maxzoom = 20
